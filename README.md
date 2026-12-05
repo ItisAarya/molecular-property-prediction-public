@@ -252,7 +252,7 @@ If you use this code or its evaluation protocol, please cite it:
 
 > Sharma, A. (2026). *Graph Neural Network and Transformer Fusion for Molecular Property
 > Prediction under a Strict Evaluation Protocol: Notation Leakage, Descriptor Baselines and
-> Conformal Coverage* (Version 1.1.0) [Computer software]. Zenodo.
+> Conformal Coverage* (Version 1.2.0) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.22734878
 
 The DOI above is the **concept DOI** — it always resolves to the latest release. To cite a
