@@ -88,20 +88,46 @@ def comparison_rows(pairs):
     return rows
 
 
-def cell(ds, tag):
+def cell(ds, tag, bold=False):
     dc = value("deepchem", ds, tag)
     m, _, h, n = ci95([value(v, ds, tag) for v in SEEDS])
     if dc is None and n == 0:
         return "—"
     left = "—" if dc is None else f"{dc:.3f}"
     right = "—" if n == 0 else f"{m:.3f} ± {h:.3f}"
+    if bold and n:
+        right = f"**{right}**"
     return f"{left} / {right}"
 
 
-def main_table(datasets):
+def seeded_mean(ds, tag):
+    """Mean over the seeded splits, or None if the model was not run on this dataset."""
+    m, _, _, n = ci95([value(v, ds, tag) for v in SEEDS])
+    return m if n else None
+
+
+def main_table(datasets, higher_is_better=True):
+    """Model-by-dataset table. The best seeded mean in each column is bolded.
+
+    Ties at the printed precision (3 dp) are all bolded, so the mark never claims a
+    separation the table does not show. The mark is descriptive only: whether a
+    difference is real is settled by the paired tests of Tables 8-12, not by the
+    column maximum.
+    """
+    pick = max if higher_is_better else min
+    best = {}
+    for ds in datasets:
+        vals = [v for v in (seeded_mean(ds, t) for t, _ in MODELS) if v is not None]
+        if vals:
+            best[ds] = pick(vals)
+
     rows = []
     for tag, label in MODELS:
-        cells = [cell(ds, tag) for ds in datasets]
+        cells = []
+        for ds in datasets:
+            m = seeded_mean(ds, tag)
+            mark = m is not None and ds in best and abs(m - best[ds]) < 5e-4
+            cells.append(cell(ds, tag, bold=mark))
         if all(c == "—" for c in cells):
             continue
         rows.append((label, *cells))
@@ -260,6 +286,21 @@ def duplicates_table():
                   "Groups crossing splits (canonical / seeded 0–4)"], rows)
 
 
+RUNGS = ("concat", "gated", "xattn", "bilinear", "proposed")
+
+
+def rung_sizes():
+    """Fusion-block plus head parameters per rung, the x axis of Figure 2."""
+    from src.models.fusion import build_fusion
+    from src.models.heads import MLPHead
+    out = {}
+    for m in RUNGS:
+        f = build_fusion(m, n_views=3, d=256)
+        out[m] = (sum(p.numel() for p in f.parameters())
+                  + sum(p.numel() for p in MLPHead(f.out_dim, 1, hidden=256).parameters()))
+    return out
+
+
 def rungs_table():
     from src.models.fusion import build_fusion
     from src.models.heads import MLPHead
@@ -268,7 +309,7 @@ def rungs_table():
             "bilinear": "low-rank product for each pair of views (rank 64)",
             "proposed": "`xattn`, then `bilinear` and `gated` in parallel"}
     rows = []
-    for m in ("concat", "gated", "xattn", "bilinear", "proposed"):
+    for m in RUNGS:
         f = build_fusion(m, n_views=3, d=256)
         nf = sum(p.numel() for p in f.parameters())
         nh = sum(p.numel() for p in MLPHead(f.out_dim, 1, hidden=256).parameters())
@@ -294,10 +335,34 @@ def rank_table():
                   "vs r = 64: favoured, dz p"], rows)
 
 
+def equivalence_table():
+    """TOST verdicts for the two fusion rungs the paper compares against the descriptor MLP.
+
+    Section 5.3 states that no fusion rung *outperformed* `desc`. That is a failure to reject,
+    and on its own it says nothing about whether the two are the same. These rows are the test
+    that does bear on it, and they were archived by `scripts/equivalence.py` all along.
+    """
+    eq = pd.read_csv(os.path.join(MET, "equivalence.csv"))
+    rows = []
+    for a, label in (("fuse_proposed", "`proposed`"), ("fuse_gated", "`gated`")):
+        sub = eq[(eq.a == a) & (eq.b == "desc")].set_index("dataset")
+        for ds in CLS + REG:
+            if ds not in sub.index:
+                continue
+            r = sub.loc[ds]
+            unit = "AUC" if ds in CLS else ("logS" if ds == "esol"
+                                            else "logD" if ds == "lipophilicity" else "kcal·mol⁻¹")
+            rows.append((label, NAMES[ds], f"{r.mean_diff:+.3f}",
+                         f"[{r.ci90_low:+.3f}, {r.ci90_high:+.3f}]", f"±{r.margin:.2f} {unit}",
+                         "equivalent" if r.equivalent else "undetermined"))
+    return table(["Model", "Dataset", "Mean difference", "90% interval", "Margin", "Verdict"], rows)
+
+
 def motif_table():
     probe = pd.read_csv(os.path.join(MET, "motif_probe.csv"))
     cov = pd.read_csv(os.path.join(MET, "motif_coverage.csv"))
     add = pd.read_csv(os.path.join(MET, "motif_compare_desc_motif_vs_desc.csv"))
+    dummy = pd.read_csv(os.path.join(MET, "dummy_baseline.csv"))
     rows = []
     for ds in CLS + REG:
         sub = probe[(probe.dataset == ds) & (probe.variant != "deepchem")]
@@ -305,11 +370,14 @@ def motif_table():
         a = add[add.dataset == ds].iloc[0]
         seen = cov[(cov.dataset == ds) & (cov.variant != "deepchem")].test_brics_fragment_seen.mean()
         metric = "AUC" if ds in CLS else "RMSE"
-        rows.append((NAMES[ds], metric, f"{mean['desc']:.3f}", f"{mean['motif']:.3f}",
+        # The floor a model that learned nothing scores on this split (scripts/dummy_baseline.py):
+        # the training-mean constant for regression, 0.5 by definition for AUC.
+        floor = dummy[(dummy.dataset == ds) & (dummy.variant != "deepchem")].value.mean()
+        rows.append((NAMES[ds], metric, f"{floor:.3f}", f"{mean['desc']:.3f}", f"{mean['motif']:.3f}",
                      f"{mean['desc+motif']:.3f}", f"{a.mean_diff:+.3f} ± {a.ci_diff:.3f}",
                      f"{100 * seen:.0f}%"))
-    return table(["Dataset", "Metric", "`ECFP+desc`", "Motifs", "Both", "Change from adding motifs",
-                  "BRICS fragments seen in training"], rows)
+    return table(["Dataset", "Metric", "Constant predictor", "`ECFP+desc`", "Motifs", "Both",
+                  "Change from adding motifs", "BRICS fragments seen in training"], rows)
 
 
 def aps_table():
@@ -360,11 +428,12 @@ def cliff_table():
 BUILDERS = {
     "leakage_table": leakage_table,
     "main_table_cls": lambda: main_table(CLS),
-    "main_table_reg": lambda: main_table(REG),
+    "main_table_reg": lambda: main_table(REG, higher_is_better=False),
     "ladder_table": ladder_table,
     "pipeline_table": pipeline_table,
     "external_table": external_table,
     "mechanism_table": mechanism_table,
+    "equivalence_table": equivalence_table,
     "conformal_table": conformal_table,
     "distance_table": distance_table,
     "device_table": device_table,

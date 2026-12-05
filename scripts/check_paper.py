@@ -96,8 +96,7 @@ def claims():
     bb = audit[(audit.dataset == "bbbp")].iloc[0]
     claim("abstract: seq-only ClinTox leak", "frozen ChemBERTa model from {} to {} AUC on ClinTox",
           f3(seq_c.seeded_mean_raw), f3(seq_c.seeded_mean_canonical))
-    claim("abstract: proposed ClinTox leak", "three-view fusion model from {} to {}",
-          f3(prop_c.seeded_mean_raw), f3(prop_c.seeded_mean_canonical))
+    # (abstract no longer quotes the fusion model's ClinTox pair; Table 3 and section 4.1 carry it)
     claim("abstract: ClinTox toxicity notation AUC", "with AUC {} for ClinTox toxicity",
           f3(ct.notation_auc.max()))
     claim("4.1: ClinTox aromatic molecules and AUCs",
@@ -150,9 +149,8 @@ def claims():
 
     # ---- abstract and section 5.3: the cached ladder --------------------------------------------
     w, n, ps, pdz, praw = across("fuse_proposed", "gin_ref")
-    claim("abstract: proposed vs gin_ref", "no longer significant across datasets (favoured on {} of {}, p ≥ {})",
-          w, n, f3(min(ps, pdz, praw)))
-    claim("5.3: proposed vs gin_ref", "`proposed` was favoured over the two-layer GIN on {} of {} datasets, but no "
+    # (the abstract now states this without the counts; section 5.3 below still checks them)
+    claim("5.3: proposed vs gin_ref", "Full fusion was favoured over the two-layer GIN on {} of {} datasets, but no "
           "across-dataset statistic reached 0.05 (p = {} / {} / {}), and only {} improved after correction ({} "
           "against {} kcal·mol⁻¹)", w, n, f3(ps), f3(pdz), f3(praw), names(improved("fuse_proposed", "gin_ref")),
           f3(row("fuse_proposed", "gin_ref", "freesolv").mean_a), f3(row("fuse_proposed", "gin_ref", "freesolv").mean_b))
@@ -160,11 +158,11 @@ def claims():
     claim("5.3: desc vs gin_ref", "The descriptor MLP had the same record against the GIN ({} of {}; p = {} / {} / {})",
           w, n, f3(ps), f3(pdz), f3(praw))
     w, n, ps, pdz, praw = across("fuse_proposed", "desc")
-    claim("5.3: proposed vs desc", "`proposed` was favoured over it on {} of {} datasets (p ≥ {}) and `xattn` on {}",
+    claim("5.3: proposed vs desc", "Full fusion was favoured over it on {} of {} datasets (p ≥ {}) and cross-attention fusion on {}",
           w, n, f3(min(ps, pdz, praw)), across("fuse_xattn", "desc")[0])
     low = {m: across(f"fuse_{m}", "desc") for m in ("concat", "gated", "bilinear")}
     one = sorted({v[0] for v in low.values()})
-    claim("5.3: concat/gated/bilinear vs desc", "`concat`, `gated` and `bilinear` were each favoured on {} of 8",
+    claim("5.3: concat/gated/bilinear vs desc", "Concatenation, gated and bilinear fusion were each favoured on {} of 8",
           one[0] if len(one) == 1 else one)
     wil = sorted({f3(low[m][k]) for m in ("gated", "bilinear") for k in (3, 4)})
     sign = sorted({f3(low[m][2]) for m in ("gated", "bilinear")})
@@ -172,20 +170,44 @@ def claims():
     claim("5.3: gated/bilinear worse than desc", "were significantly worse than the MLP on both Wilcoxon statistics "
           "(p = {}; sign test p = {}), with {}", "/".join(wil), "/".join(sign),
           "no single dataset surviving correction" if holm_none else "[HOLM CHANGES]")
-    claim("abstract: gated/bilinear vs desc", "the gated and bilinear variants were worse than it on {} of 8 datasets "
-          "(Wilcoxon p = {})", "/".join(sorted({str(8 - low[m][0]) for m in ("gated", "bilinear")})), "/".join(wil))
+    # (the abstract no longer quotes the gated/bilinear record; section 5.3 checks it)
     wc, _, psc, pdzc, prawc = across("fuse_proposed", "fuse_concat")
     wg, _, psg, pdzg, prawg = across("fuse_proposed", "fuse_gated")
-    claim("5.3: proposed vs concat/gated", "`proposed` was favoured over `concat` and over `gated` on {} of 8 "
-          "datasets each. Against `gated` both Wilcoxon statistics were significant (p = {}) but the sign test was "
-          "not (p = {}) and {}; against `concat` no across-dataset statistic was significant (p ≥ {}) and {} "
+    claim("5.3: proposed vs concat/gated", "full fusion was favoured over concatenation and over gated fusion on {} of 8 "
+          "datasets each. Against gated fusion both Wilcoxon statistics were significant (p = {}) but the sign test "
+          "was not (p = {}) and {}; against concatenation fusion no across-dataset statistic was significant "
+          "(p ≥ {}) and {} "
           "improved after correction", wc if wc == wg else f"{wc}/{wg}", "/".join(sorted({f3(pdzg), f3(prawg)})),
           f3(psg), "no dataset survived correction" if holm_counts("fuse_proposed", "fuse_gated") == (0, 0)
           else "[HOLM CHANGES]", f3(min(psc, pdzc, prawc)), names(improved("fuse_proposed", "fuse_concat")))
 
+    # Figure 2: accuracy does not follow fusion size. Both orderings are recomputed, so a change
+    # in either the archived means or the rung definitions fails this claim rather than passing.
+    from scripts.fill_draft_tables import CLS, MODELS, rung_sizes, seeded_mean
+    rung_mean = {}
+    for r in ("concat", "gated", "xattn", "bilinear", "proposed"):
+        vs = [seeded_mean(d, f"fuse_{r}") for d in CLS]
+        if any(v is None for v in vs):
+            raise SystemExit(f"fuse_{r} is missing a classification dataset: cannot check Figure 2")
+        rung_mean[r] = sum(vs) / len(vs)
+    sizes = rung_sizes()
+    by_size = sorted(sizes, key=lambda r: sizes[r])
+    by_mean = sorted(rung_mean, key=lambda r: -rung_mean[r])
+    ORD = {1: "highest", 2: "second-highest", 3: "third-highest", 4: "fourth-highest",
+           5: "lowest"}
+    ORD_LOW = {1: "lowest", 2: "second-lowest", 3: "third-lowest", 4: "fourth-lowest",
+               5: "highest"}
+    smallest = "the smallest" if by_size[0] == "gated" else f"[GATED IS #{by_size.index('gated') + 1} BY SIZE]"
+    near_top = "nearly the largest" if by_size.index("xattn") == len(by_size) - 2         else f"[XATTN IS #{by_size.index('xattn') + 1} BY SIZE]"
+    claim("5.3: figure 2 size vs accuracy",
+          "the two orderings do not agree, since gated fusion has {} fusion block and head of the five "
+          "rungs and the {} mean, while cross-attention fusion has {} and the {}",
+          smallest, ORD[by_mean.index("gated") + 1], near_top,
+          ORD_LOW[len(by_mean) - by_mean.index("xattn")])
+
     # ---- section 5.3: the earlier pipeline ------------------------------------------------------
     rf, gnn, trf, hyb = (cmp("fuse_proposed", b) for b in ("rf", "gnn", "trf", "hybrid"))
-    claim("5.3: pipeline", "`proposed` was favoured over the random forest on {} five datasets ({} after "
+    claim("5.3: pipeline", "Full fusion was favoured over the random forest on {} five datasets ({} after "
           "correction), over the earlier GNN on {} of {} ({} after correction; the GNN led on {}), and over the "
           "SMILES transformer and the stacking meta-learner on {} three comparable datasets ({} and {}, "
           "respectively, after correction)",
@@ -227,7 +249,7 @@ def claims():
 
     # ---- section 5.5: proposed against the external baselines ------------------------------------
     afp_c, chem_c = across("fuse_proposed", "attentivefp"), across("fuse_proposed", "chemprop")
-    claim("5.5: proposed vs external", "`proposed` was favoured over AttentiveFP and over Chemprop on {} of 8 "
+    claim("5.5: proposed vs external", "Full fusion was favoured over AttentiveFP and over Chemprop on {} of 8 "
           "datasets each, with no across-dataset statistic significant (p ≥ {}); against Chemprop, {} improved "
           "after correction", afp_c[0] if afp_c[0] == chem_c[0] else f"{afp_c[0]}/{chem_c[0]}",
           f3(min(afp_c[2:] + chem_c[2:])), names(improved("fuse_proposed", "chemprop")))
@@ -241,7 +263,7 @@ def claims():
     bc = cmp("fuse_bilinear", "fuse_concat").set_index("dataset")
     shared = list(cmp("fuse_bilinear_gpu", "fuse_concat_gpu").dataset)
     claim("5.6: bilinear CPU", "It did not separate on the CPU ladder once ClinTox and BBBP were canonicalised ({} of "
-          "{}, p = {}): it lost to `concat` on ClinTox in {} five splits ({} against {} AUC) and was favoured on {} of "
+          "{}, p = {}): it lost to concatenation fusion on ClinTox in {} five splits ({} against {} AUC) and was favoured on {} of "
           "the {} datasets that the T4 settings cover", cpu[0], cpu[1], f3(cpu[3]),
           "all" if bc.loc["clintox"].a_wins == 0 else "[NOT ALL]", f3(bc.loc["clintox"].mean_a),
           f3(bc.loc["clintox"].mean_b), int((bc.loc[shared].mean_diff > 0).sum()), len(shared))
@@ -292,7 +314,51 @@ def claims():
     # ---- section 5.7: motif probe ---------------------------------------------------------------
     mot = pd.read_csv(os.path.join(MET, "motif_compare_motif_vs_desc.csv"))
     add = pd.read_csv(os.path.join(MET, "motif_compare_desc_motif_vs_desc.csv")).set_index("dataset")
-    claim("5.7: motifs alone", "they lost to `ECFP+desc` on {} of 8 datasets (sign test p = {}), with {} "
+    # Section 4.2: the AUC ceiling the surviving contradictory duplicates impose. Reported because
+    # canonicalisation does not deduplicate, so a reader is entitled to ask what the leftovers cost.
+    ceil = pd.read_csv(os.path.join(MET, "duplicate_ceiling.csv"))
+    claim("4.2: duplicate AUC ceiling",
+          "at worst {} on ClinTox and {} on BBBP over the splits where such a pair lands in test",
+          f"{ceil[ceil.dataset == 'clintox'].auc_ceiling.min():.4f}",
+          f"{ceil[ceil.dataset == 'bbbp'].auc_ceiling.min():.4f}")
+
+    # Equivalence against the descriptor MLP (section 5.3, Table 9). Reported because "did not
+    # outperform" is a failure to reject and says nothing on its own about sameness.
+    eqd = pd.read_csv(os.path.join(MET, "equivalence.csv"))
+
+    def eq_rows(a):
+        s = eqd[(eqd.a == a) & (eqd.b == "desc")]
+        return s[s.equivalent]
+
+    pe, ge = eq_rows("fuse_proposed"), eq_rows("fuse_gated")
+    claim("5.3: proposed equivalence to desc",
+          "Full fusion was equivalent to the descriptor MLP within ±0.02 AUC / ±0.10 RMSE on {} of 8 "
+          "datasets ({}), and gated fusion on {} of 8 ({})",
+          len(pe), names(list(pe.dataset)), len(ge), names(list(ge.dataset)))
+
+    # The constant-predictor floor the motif arm is judged against (scripts/dummy_baseline.py).
+    # Reported because the motif RMSE exceeds the dataset's own standard deviation on ESOL and
+    # FreeSolv, which invites the conclusion that the arm is broken; against the floor these
+    # splits actually impose, it is not.
+    dummy = pd.read_csv(os.path.join(MET, "dummy_baseline.csv"))
+    probe_m = pd.read_csv(os.path.join(MET, "motif_probe.csv"))
+
+    def floor_margin(ds):
+        f = dummy[(dummy.dataset == ds) & (dummy.variant != "deepchem")].value.mean()
+        m = probe_m[(probe_m.dataset == ds) & (probe_m.variant != "deepchem")
+                    & (probe_m.arm == "motif")].value.mean()
+        return f - m   # positive = motifs beat the constant predictor (RMSE, lower is better)
+
+    beats = sum(
+        1 for ds in ORDER
+        if (floor_margin(ds) > 0 if ds in ("esol", "lipophilicity", "freesolv")
+            else probe_m[(probe_m.dataset == ds) & (probe_m.variant != "deepchem")
+                         & (probe_m.arm == "motif")].value.mean() > 0.5)
+    )
+    claim("5.7: motifs beat the constant predictor",
+          "Motifs alone beat the constant predictor on all {} datasets, by {} logS on ESOL and {} "
+          "kcal·mol⁻¹ on FreeSolv", beats, f3(floor_margin("esol")), f3(floor_margin("freesolv")))
+    claim("5.7: motifs alone", "They nonetheless lost to `ECFP+desc` on {} of 8 datasets (sign test p = {}), with {} "
           "datasets surviving correction", 8 - int(mot.across_wins.iloc[0]), f"{mot.across_p_sign.iloc[0]:.4f}",
           "five" if int((mot.p_holm < 0.05).sum()) == 5 else int((mot.p_holm < 0.05).sum()))
     claim("5.7: adding motifs", "the combination was favoured on {} of 8 datasets (p = {})",
@@ -335,13 +401,12 @@ def claims():
           "mean set size from {} to {}", f3(auc_np), f3(auc_pw), pct(ctrl_m.loc["desc"].coverage_pos),
           pct(ctrl_m.loc["desc_nopw"].coverage_pos), f"{ctrl_m.loc['desc'].mean_set_size:.2f}",
           f"{ctrl_m.loc['desc_nopw'].mean_set_size:.2f}")
-    claim("abstract: control", "reproduced that failure ({}% to {}%)",
+    claim("abstract: control", "moving coverage of actives from {}% to {}% at unchanged AUC",
           pct(ctrl_m.loc["desc"].coverage_pos), pct(ctrl_m.loc["desc_nopw"].coverage_pos))
     claim("6.2: class-conditional", "restored active coverage to {}–{}% for every model, including the control "
           "({}%), at larger mean set sizes ({}–{})", pct(c.coverage_pos.min()), pct(c.coverage_pos.max()),
           pct(ctrl_c.loc["desc_nopw"].coverage_pos), f"{c.mean_set_size.min():.2f}", f"{c.mean_set_size.max():.2f}")
-    claim("abstract: failing range", "three of fifteen models covered only {}–{}% of active compounds",
-          f"{100 * fail.coverage_pos.min():.0f}", f"{100 * fail.coverage_pos.max():.0f}")
+    # (the abstract says "almost none" rather than a rounded range; section 6.2 carries 9.7-14.1%)
 
     # ---- sections 6.2 and 6.3: scripts/validate_conformal.py ---------------------------------------
     val = pd.read_csv(os.path.join(MET, "conformal_validation.csv"))
@@ -424,6 +489,16 @@ def main():
             failures.append(f"{label}: expected to find\n      \"{expected}\"")
 
     n_tables = len(re.findall(r"BEGIN GENERATED", md))
+
+    # The declaration section states how much of the manuscript is checked. Check that too,
+    # so the claim cannot quietly become false as claims and tables are added or removed.
+    stated = f"({len(results)} claims and {n_tables} generated tables at the time of submission)"
+    if stated not in flat:
+        m = re.search(r"\((\d+) claims and (\d+) generated tables at the time of submission\)", flat)
+        found = m.group(0) if m else "no such sentence"
+        failures.append("declarations: the stated extent of mechanical checking is out of date; "
+                        f"expected \"{stated}\", found \"{found}\"")
+
     if failures:
         print(f"{len(failures)} problem(s) in {DRAFT}:\n")
         for f in failures:
