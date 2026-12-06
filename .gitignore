@@ -80,3 +80,21 @@ paper/overleaf_project.zip
 # file they expect; build it before uploading to Drive.
 mpp_fusion_bundle.zip
 mpp_chemprop_bundle.zip
+
+# TMLR and anonymised manuscript builds, and the files tectonic leaves beside them. All are
+# rebuilt from paper/draft.md in seconds:
+#   python -m scripts.make_latex [--tmlr] [--anonymous]
+# paper/latex/main.tex stays committed: it is what the Overleaf bundle is cut from, and a
+# reader should be able to see the LaTeX without running anything. The style files under
+# paper/tmlr-style/ are vendored upstream sources, not build products, so they are committed.
+paper/latex_anon/
+paper/latex_tmlr/
+paper/latex_tmlr_anon/
+paper/tmlr_submission.zip
+paper/tmlr_submission_identified.zip
+paper/latex/*.pdf
+paper/latex/*.aux
+paper/latex/*.bbl
+paper/latex/*.blg
+paper/latex/*.log
+paper/latex/*.out

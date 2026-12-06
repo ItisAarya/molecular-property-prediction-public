@@ -634,7 +634,7 @@ python -m scripts.check_configs       # configuration matches trainer defaults
 python -m scripts.check_mechanisms    # fusion blocks compute what they claim
 python -m scripts.audit_notation      # SMILES-notation audit (Section 4.1)
 python -m scripts.audit_duplicates    # duplicate audit, all splits
-python -m scripts.duplicate_ceiling   # AUC ceiling from contradictory duplicates (Section 4.2)
+python -m scripts.duplicate_ceiling   # duplicate-imposed AUC ceiling (Section 4.2)
 python -m scripts.run_comparisons     # every paired comparison
 python -m scripts.leakage_effect      # Table 3
 python -m scripts.dummy_baseline      # constant-predictor floor (Section 5.7)
