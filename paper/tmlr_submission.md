@@ -3,15 +3,16 @@
 Submit at <https://openreview.net/group?id=TMLR>. Upload **`paper/latex_tmlr_anon/main.pdf`**
 (29 pp, anonymous). Never upload `paper/latex_tmlr/main.pdf` — that one names the author.
 
-Rebuild it with:
+**Order matters.** The mirror URL is baked into the anonymous PDF, twice, so the mirror has to
+exist before the PDF is built. Create the mirror from the `anon/tmlr` branch first, then:
 
 ```powershell
-$env:ANON_REPO_URL = "https://anonymous.4open.science/r/mpp-fusion-protocol-9BCC/"; .\venv\Scripts\python.exe -m scripts.make_latex --tmlr --anonymous
+$env:ANON_REPO_URL = "<the new anonymous.4open.science URL>"; .\venv\Scripts\python.exe -m scripts.make_latex --tmlr --anonymous
 ```
 
 The build refuses to write anything if an identifying string survives, so a deanonymising PDF
-cannot be produced by forgetting a step. Verified on the current build: 0 identity strings in
-136,430 characters of extracted PDF text.
+cannot be produced by forgetting a step. That guard checks the LaTeX it generates; it does not
+check what a mirror serves, which is a separate problem — see the anonymous code link section.
 
 ---
 
@@ -33,13 +34,28 @@ molecular property prediction, benchmark data leakage, conformal prediction, mul
 
 ## Anonymous code link
 
-https://anonymous.4open.science/r/mpp-fusion-protocol-9BCC/
+Mirror the **`anon/tmlr`** branch. Not `main`, and not the `v1.2.0` tag.
 
-Pinned to the v1.2.0 commit, redacted, and checked: `CITATION.cff`, `.zenodo.json`,
-`README.md`, `RELEASE_NOTES.md`, `paper/draft.md`, `paper/latex/main.tex` and
-`scripts/make_latex.py` all fetch at full size with zero identifying strings. Do not re-pin it
-to a newer commit: later commits add `paper/chemrxiv_submission.md`, which carries the full
-author block.
+    <paste the anonymous.4open.science URL here once the mirror exists>
+
+`anon/tmlr` is `v1.2.0` with `paper/paper.pdf` removed. That file is a stale build of an
+earlier draft, and its compressed text carries the author's name, affiliation, email, ORCID,
+GitHub username and the Zenodo DOI. Anonymous GitHub redacts matched terms in the text it
+serves and cannot reach text compressed inside a PDF stream, so no redaction list covers it.
+A text-only leak sweep does not see it either, which is how the earlier mirror
+`mpp-fusion-protocol-9BCC` passed a check while serving it. Delete that mirror.
+
+Redaction terms to set on the new mirror:
+
+    Aarya, Sharma, ItisAarya, aarya007india, 0009-0003-4765-9849,
+    Universal College, University of Mumbai, 22734878
+
+Those cover the seven text files on the branch that still name the author: `.zenodo.json`,
+`CITATION.cff`, `LICENSE`, `README.md`, `paper/draft.md`, `paper/latex/main.tex` and
+`scripts/make_latex.py`. The branch carries zero identifying strings in any binary: 18
+binaries scanned, PDFs decoded through both FlateDecode and ASCII85+Flate.
+
+Check any new mirror before submitting the link, and check binaries, not only text.
 
 ## Recommending an action editor
 
