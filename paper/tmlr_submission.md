@@ -3,11 +3,16 @@
 Submit at <https://openreview.net/group?id=TMLR>. Upload **`paper/latex_tmlr_anon/main.pdf`**
 (29 pp, anonymous). Never upload `paper/latex_tmlr/main.pdf` — that one names the author.
 
+**TMLR is closed until 4 January 2027.** It takes an annual December break on new
+submissions, so there is no form to fill before then and no Submit option on the venue page.
+
 **Order matters.** The mirror URL is baked into the anonymous PDF, twice, so the mirror has to
-exist before the PDF is built. Create the mirror from the `anon/tmlr` branch first, then:
+exist before the PDF is built. Both steps are done: the mirror below is live and the PDF in
+`paper/latex_tmlr_anon/` was rebuilt against it on 6 December 2026. If the mirror is ever
+recreated, the URL changes and the PDF has to be rebuilt:
 
 ```powershell
-$env:ANON_REPO_URL = "<the new anonymous.4open.science URL>"; .\venv\Scripts\python.exe -m scripts.make_latex --tmlr --anonymous
+$env:ANON_REPO_URL = "https://anonymous.4open.science/r/mpp-fusion-protocol-3EB7/"; .\venv\Scripts\python.exe -m scripts.make_latex --tmlr --anonymous
 ```
 
 The build refuses to write anything if an identifying string survives, so a deanonymising PDF
@@ -36,24 +41,43 @@ molecular property prediction, benchmark data leakage, conformal prediction, mul
 
 Mirror the **`anon/tmlr`** branch. Not `main`, and not the `v1.2.0` tag.
 
-    <paste the anonymous.4open.science URL here once the mirror exists>
+    https://anonymous.4open.science/r/mpp-fusion-protocol-3EB7/
 
 `anon/tmlr` is `v1.2.0` with `paper/paper.pdf` removed. That file is a stale build of an
 earlier draft, and its compressed text carries the author's name, affiliation, email, ORCID,
 GitHub username and the Zenodo DOI. Anonymous GitHub redacts matched terms in the text it
 serves and cannot reach text compressed inside a PDF stream, so no redaction list covers it.
 A text-only leak sweep does not see it either, which is how the earlier mirror
-`mpp-fusion-protocol-9BCC` passed a check while serving it. Delete that mirror.
+`mpp-fusion-protocol-9BCC` passed a check while serving it. That mirror has been deleted and
+now returns HTTP 410.
 
-Redaction terms to set on the new mirror:
+Redaction terms set on the mirror (the form takes one term per line, not a comma list):
 
-    Aarya, Sharma, ItisAarya, aarya007india, 0009-0003-4765-9849,
-    Universal College, University of Mumbai, 22734878
+    Aarya
+    Sharma
+    ItisAarya
+    aarya007india
+    0009-0003-4765-9849
+    Universal College
+    University of Mumbai
+    22734878
 
 Those cover the seven text files on the branch that still name the author: `.zenodo.json`,
 `CITATION.cff`, `LICENSE`, `README.md`, `paper/draft.md`, `paper/latex/main.tex` and
 `scripts/make_latex.py`. The branch carries zero identifying strings in any binary: 18
 binaries scanned, PDFs decoded through both FlateDecode and ASCII85+Flate.
+
+The link expires **6 May 2027** and removes its content then, five months being the maximum
+on the free plan. The clock starts when the mirror is created, not when the paper is
+submitted, and submission cannot happen before 4 January 2027 — so this mirror burns a month
+of its life waiting, leaving about four months of review cover. A TMLR cycle with one round
+of revisions can outlast that, and reviewers losing the code mid-review is a bad look.
+
+Cheapest fix, and free: delete this mirror in early January, make a new one from `anon/tmlr`
+the same way, and rebuild the PDF against the new URL with the command at the top of this
+sheet. That resets the five months to the submission date. It costs two minutes because the
+rebuild is scripted; the only discipline needed is to rebuild before uploading, since the URL
+is baked into the PDF. Paying €10 for a link that never expires is the alternative.
 
 Check any new mirror before submitting the link, and check binaries, not only text.
 
