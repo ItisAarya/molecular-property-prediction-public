@@ -245,6 +245,21 @@ st.write("Type a molecule as a **SMILES** string — a text way of writing a che
          "structure — and the trained models predict eight kinds of property, each with "
          "an honest measure of how much to trust it.")
 
+@st.cache_resource(show_spinner=False)
+def ensure_demo_assets():
+    """Download the trained checkpoints when none are on disk (the hosted demo starts empty).
+    Cached so it runs once per server, not once per visitor."""
+    from app.demo_assets import fetch, missing
+    if not missing():
+        return
+    if os.path.exists(os.path.join("data", "dataset_meta.json")) and available():
+        return  # locally trained checkpoints: use them, download nothing
+    bar = st.progress(0.0, text="First start: downloading the trained models (about 220 MB)...")
+    fetch(lambda i, n, name: bar.progress(i / n, text=f"Downloading {name}"))
+    bar.empty()
+
+
+ensure_demo_assets()
 ready = available()
 if not ready:
     st.error("No deployment checkpoints found in `models/`. Train them first:\n\n"

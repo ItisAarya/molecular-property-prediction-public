@@ -1,0 +1,166 @@
+{
+ "data/dataset_meta.json": {
+  "sha256": "20060e184d4b3bf6637ff00df95b03a8999daf05b8f1be1e20bd74d59cf17365",
+  "bytes": 12761
+ },
+ "models/tox21_deploy_proposed.pt": {
+  "sha256": "f2d2181cfcf96fdc277697685274ca1aebadc61ecc653291158a94e12632c7d0",
+  "bytes": 13121906
+ },
+ "data/pool/tox21_ecfp.npz": {
+  "sha256": "aa8c607233c2caadcffdd69dd62b8f935f0a07ba7fe7b138a02b654954e49085",
+  "bytes": 661170
+ },
+ "data/pool/tox21_graphs.pt": {
+  "sha256": "c59424149493a7827f658446504f1edfadb516145e1898c8467dff02083a9f48",
+  "bytes": 40443454
+ },
+ "data/splits/tox21_deepchem.json": {
+  "sha256": "7165fe25ee231be532a0a5632b9990fbcfbfe9b207c0cf8a9c72615c0fd4d0c8",
+  "bytes": 46302
+ },
+ "results/runs/deepchem/preds/tox21_deploy_proposed_valid.npy": {
+  "sha256": "8b59105d1eefc19f04278393825121116902e7b1c25169ea970d53c30b63fb5b",
+  "bytes": 75200
+ },
+ "models/bbbp_deploy_proposed.pt": {
+  "sha256": "bd9f055f7d02a448778c1041a2882f0cb6b3f194d4389d24a3f195dadc4f06a4",
+  "bytes": 13106424
+ },
+ "data/pool/bbbp_ecfp.npz": {
+  "sha256": "91217777e604f350d469b73fca324aad3dc0240f02f3ff3a9fb094201862b740",
+  "bytes": 206944
+ },
+ "data/pool/bbbp_graphs.pt": {
+  "sha256": "ee4f49e1cbb6be9a34f5550fa67748fcf7923929863cf08e27afffd92721f450",
+  "bytes": 13130386
+ },
+ "data/splits/bbbp_deepchem.json": {
+  "sha256": "7ab0e9a3dddd85acc90abd6edb4532f7ac6b1bc9ad2bced5a2cef33a75703005",
+  "bytes": 11375
+ },
+ "results/runs/deepchem/preds/bbbp_deploy_proposed_valid.npy": {
+  "sha256": "4899b4c2a864b28ea6ea1ec1597a7a82e5536ddc8f40b4395b43556cf1d89c12",
+  "bytes": 1760
+ },
+ "models/clintox_deploy_proposed.pt": {
+  "sha256": "61a32ec2b91e2c5721051162d61cbb6ef4bdf4b5f5bbcd292d8d9c9cf3b448bf",
+  "bytes": 13107878
+ },
+ "data/pool/clintox_ecfp.npz": {
+  "sha256": "6109d0cc35a6c917c0b426c6d3150c58290889ea2de69ed8d7c9d4fad6046ddf",
+  "bytes": 150554
+ },
+ "data/pool/clintox_graphs.pt": {
+  "sha256": "a40c5c26ec32c7e63610302fd1e6504d9009c18f2c3333b8a126a335a80c3331",
+  "bytes": 10277192
+ },
+ "data/splits/clintox_deepchem.json": {
+  "sha256": "7bf82fc1b98fa65f3e33e24c0086eaab244e8b235766278fa7c676de35a336fb",
+  "bytes": 8042
+ },
+ "results/runs/deepchem/preds/clintox_deploy_proposed_valid.npy": {
+  "sha256": "6df976d9bdf6f5eabf5720591ed6e1cc9fa6bb687b64baf993fb14563ff1ba39",
+  "bytes": 2496
+ },
+ "models/bace_deploy_proposed.pt": {
+  "sha256": "d351ede13403b8813755b32bc2c9327063c85a8c9a7dc66036cae1b43b43866f",
+  "bytes": 13087992
+ },
+ "data/pool/bace_ecfp.npz": {
+  "sha256": "b469c645e0c99baa02439ccc0a519cf1ad25d8e29f6e260058e73f26ce888cad",
+  "bytes": 152087
+ },
+ "data/pool/bace_graphs.pt": {
+  "sha256": "5b68b5e7054ab237d29f598adc1a49841898d5dbad52dad3fbd437b13a558046",
+  "bytes": 13262740
+ },
+ "data/splits/bace_deepchem.json": {
+  "sha256": "2d0289d613cbf244f98c15d08b3b7f42e941316602a76548701e9eecc5eb9064",
+  "bytes": 8216
+ },
+ "results/runs/deepchem/preds/bace_deploy_proposed_valid.npy": {
+  "sha256": "6fe81cca4f453e036c47fdd07093d09d40bb0e1c0ff424440fab9e2d4a9162e9",
+  "bytes": 1336
+ },
+ "models/sider_deploy_proposed.pt": {
+  "sha256": "00d6da66e1987d9945a301c1e44b2ee98fc475bb3848423ba8f5f2d12b8006c7",
+  "bytes": 13135282
+ },
+ "data/pool/sider_ecfp.npz": {
+  "sha256": "30af5164ea5e3cc79eb60dbee325a56fb849d2feab504cfa15603e186f60c5c0",
+  "bytes": 187219
+ },
+ "data/pool/sider_graphs.pt": {
+  "sha256": "0e58f3d39176e74b090757ecf96c88a90f2fc51f3ce42ac6236b2296a320e361",
+  "bytes": 12382030
+ },
+ "data/splits/sider_deepchem.json": {
+  "sha256": "c0592a0b5fad3457b00200b322d6d48f00a214406165d4488f59a152ba74f32e",
+  "bytes": 8266
+ },
+ "results/runs/deepchem/preds/sider_deploy_proposed_valid.npy": {
+  "sha256": "3de3c60e5b75a49001245bd863514a3a31f8ceb3426832a8dd2559076803b836",
+  "bytes": 31016
+ },
+ "models/esol_deploy_proposed.pt": {
+  "sha256": "2b0949575da197ff81caf723a3e9dce69decd772f04bb38b1b49107cf91b9a2c",
+  "bytes": 13084920
+ },
+ "data/pool/esol_ecfp.npz": {
+  "sha256": "ac343f79de75e6fd6a285b5a4803fb975d17acae8e8beb56bfafddfd7c41f492",
+  "bytes": 74270
+ },
+ "data/pool/esol_graphs.pt": {
+  "sha256": "e895afb03d2c8a7544858e7667a1f5044ad26a681a59eadd5e6d24d7f8789312",
+  "bytes": 4395083
+ },
+ "data/splits/esol_deepchem.json": {
+  "sha256": "94f248e45d0087a9a08cd4a63f898763139232bd03437a7c958c1d85a3d57885",
+  "bytes": 5951
+ },
+ "results/runs/deepchem/preds/esol_deploy_proposed_valid.npy": {
+  "sha256": "db986ac4287dcb4bdcc29d3a47c4ae30e73455c5a18e84060b6b2388ae790cd3",
+  "bytes": 1032
+ },
+ "models/lipophilicity_deploy_proposed.pt": {
+  "sha256": "78a0a4a57d32a57955b37f7e85fb69b247cf5aab30bf50c0019b4f2a4d9f0dbc",
+  "bytes": 13105538
+ },
+ "data/pool/lipophilicity_ecfp.npz": {
+  "sha256": "cec119d85701d8d978aa95ab2ca0ceb02f608f1d7c4e8b5883e30ce7a94dafbc",
+  "bytes": 440196
+ },
+ "data/pool/lipophilicity_graphs.pt": {
+  "sha256": "7f760923e578c9882e84c0404d494be378d05bff212e0b33a4ae317e4132dd2d",
+  "bytes": 30264173
+ },
+ "data/splits/lipophilicity_deepchem.json": {
+  "sha256": "a8dc4993ba45913592d6792f0162716b1ae17a3cccfe0e873f8ecf463431dd14",
+  "bytes": 24392
+ },
+ "results/runs/deepchem/preds/lipophilicity_deploy_proposed_valid.npy": {
+  "sha256": "700b6eaa9ae881ed904a6900f22adb3dd98b10370b82478503a7c33b1600e805",
+  "bytes": 3488
+ },
+ "models/freesolv_deploy_proposed.pt": {
+  "sha256": "c8c0c95c80694125d9943e5bb507d38b4e85fd8d920acb81a164f8bf6df42b84",
+  "bytes": 13066016
+ },
+ "data/pool/freesolv_ecfp.npz": {
+  "sha256": "a91e8a489063bfe85714b183c0ba75959c9d2a683e757c222859d866073752c7",
+  "bytes": 34071
+ },
+ "data/pool/freesolv_graphs.pt": {
+  "sha256": "d818c07346991b168ff99c366a8a75215027d69bed367c48ebae18a86599c55a",
+  "bytes": 1821353
+ },
+ "data/splits/freesolv_deepchem.json": {
+  "sha256": "ae3aff86253a074be96877ca25c86b0b683b85f23759faaf6bd3bafc05dcec7c",
+  "bytes": 3394
+ },
+ "results/runs/deepchem/preds/freesolv_deploy_proposed_valid.npy": {
+  "sha256": "6d43130a1823379adc5ab9c733605dbc54027cb17a959f659fc994ff11921431",
+  "bytes": 640
+ }
+}

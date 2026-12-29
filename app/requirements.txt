@@ -1,0 +1,20 @@
+# Dependencies for the hosted prediction app (app/predict_app.py) only, CPU-only.
+# Streamlit Community Cloud reads this file because it sits next to the entrypoint.
+# Research and training use the pinned files at the repository root.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.1+cpu
+torch-geometric==2.6.1
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.11.4
+scikit-learn==1.4.2
+matplotlib==3.9.4
+rdkit==2025.3.5
+transformers==4.43.4
+tokenizers==0.19.1
+safetensors==0.6.2
+huggingface-hub==0.34.4
+PyYAML
+pillow==11.3.0
+streamlit==1.49.0
+pyarrow==25.0.1  # pyarrow 27 needs NumPy 2; the models are pinned to NumPy 1.26
