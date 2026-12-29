@@ -1,5 +1,10 @@
 # Graph Neural Network and Transformer Fusion for Molecular Property Prediction under a Strict Evaluation Protocol
 
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://molecule-property-predictor.streamlit.app)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22734878.svg)](https://doi.org/10.5281/zenodo.22734878)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Eight MoleculeNet datasets, five molecular representations, five ways of fusing them, two
 external baselines and distribution-free uncertainty on top, all measured under one protocol
 across six scaffold splits, with the negative results reported.
@@ -17,6 +22,20 @@ The protocol found three things worth knowing before any architecture:
 - **Minority-class coverage under marginal conformal prediction depends on class weighting in
   training, not on the architecture**: the same descriptor MLP covers 77.9% of Tox21 actives
   with class weighting and 16.3% without it, at the same AUC.
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/notation_leak_dark.png">
+  <img alt="Dot plot: on ClinTox, every model that reads SMILES drops from 0.964-0.988 AUC with raw strings to 0.795-0.863 with canonical strings, below a 2-layer GIN at 0.897 that reads no SMILES" src="docs/img/notation_leak_light.png">
+</picture>
+
+ClinTox test AUC, mean of five seeded scaffold splits (Table 3 of the paper; drawn by
+`python -m scripts.make_readme_figure`). The graph network never reads the string, so the
+leak cannot help it.
+
+**[Try the trained models in the browser](https://molecule-property-predictor.streamlit.app)**:
+type a molecule, get all eight properties with conformal uncertainty and each model's
+measured test score.
 
 ---
 
@@ -117,6 +136,11 @@ python -m streamlit run app/predict_app.py
 ```
 
 Then open <http://localhost:8501>.
+
+No time to train? Run the app straight away: when `models/` is empty it downloads these eight
+checkpoints and their calibration data (about 220 MB) from the `demo-assets` branch and checks
+each file against the SHA-256 in `app/demo_assets.json`. `pip install -r app/requirements.txt`
+is enough for the app alone; that is what the hosted demo runs.
 
 `python -m streamlit` rather than a bare `streamlit`: the launcher only lands on `PATH` when
 the environment is activated, so the bare form fails with *"'streamlit' is not recognized"* in
