@@ -1,6 +1,6 @@
 # Graph Neural Network and Transformer Fusion for Molecular Property Prediction under a Strict Evaluation Protocol
 
-[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://molecule-property-predictor.streamlit.app)
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://molecular-property-predictor.streamlit.app)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22734878.svg)](https://doi.org/10.5281/zenodo.22734878)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -33,7 +33,7 @@ ClinTox test AUC, mean of five seeded scaffold splits (Table 3 of the paper; dra
 `python -m scripts.make_readme_figure`). The graph network never reads the string, so the
 leak cannot help it.
 
-**[Try the trained models in the browser](https://molecule-property-predictor.streamlit.app)**:
+**[Try the trained models in the browser](https://molecular-property-predictor.streamlit.app)**:
 type a molecule, get all eight properties with conformal uncertainty and each model's
 measured test score.
 
