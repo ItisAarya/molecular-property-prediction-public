@@ -1,0 +1,654 @@
+{
+  "tox21": {
+    "tasks": [
+      "NR-AR",
+      "NR-AR-LBD",
+      "NR-AhR",
+      "NR-Aromatase",
+      "NR-ER",
+      "NR-ER-LBD",
+      "NR-PPAR-gamma",
+      "SR-ARE",
+      "SR-ATAD5",
+      "SR-HSE",
+      "SR-MMP",
+      "SR-p53"
+    ],
+    "task_type": "classification",
+    "sizes": {
+      "train": 6258,
+      "valid": 782,
+      "test": 783
+    },
+    "csv": {
+      "train": "data\\tox21_train.csv",
+      "valid": "data\\tox21_valid.csv",
+      "test": "data\\tox21_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\tox21_train_ecfp.npz",
+      "valid": "data\\tox21_valid_ecfp.npz",
+      "test": "data\\tox21_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "BalancingTransformer"
+    ],
+    "label_scaled": false,
+    "y_mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "y_std": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 15.34,
+        "per_task_pct": [
+          7.0,
+          12.11,
+          15.4,
+          23.57,
+          18.86,
+          10.02,
+          15.44,
+          22.16,
+          8.45,
+          15.08,
+          23.68,
+          12.29
+        ]
+      },
+      "valid": {
+        "overall_pct": 23.92,
+        "per_task_pct": [
+          7.54,
+          19.82,
+          20.84,
+          34.91,
+          29.16,
+          15.09,
+          26.34,
+          39.51,
+          15.09,
+          26.6,
+          35.04,
+          17.14
+        ]
+      },
+      "test": {
+        "overall_pct": 23.93,
+        "per_task_pct": [
+          8.68,
+          20.31,
+          19.67,
+          33.21,
+          29.25,
+          16.6,
+          26.56,
+          38.57,
+          14.18,
+          26.95,
+          33.59,
+          19.54
+        ]
+      }
+    }
+  },
+  "bbbp": {
+    "tasks": [
+      "p_np"
+    ],
+    "task_type": "classification",
+    "sizes": {
+      "train": 1631,
+      "valid": 204,
+      "test": 204
+    },
+    "csv": {
+      "train": "data\\bbbp_train.csv",
+      "valid": "data\\bbbp_valid.csv",
+      "test": "data\\bbbp_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\bbbp_train_ecfp.npz",
+      "valid": "data\\bbbp_valid_ecfp.npz",
+      "test": "data\\bbbp_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "BalancingTransformer"
+    ],
+    "label_scaled": false,
+    "y_mean": [
+      0.0
+    ],
+    "y_std": [
+      1.0
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "valid": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "test": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      }
+    }
+  },
+  "clintox": {
+    "tasks": [
+      "FDA_APPROVED",
+      "CT_TOX"
+    ],
+    "task_type": "classification",
+    "sizes": {
+      "train": 1184,
+      "valid": 148,
+      "test": 148
+    },
+    "csv": {
+      "train": "data\\clintox_train.csv",
+      "valid": "data\\clintox_valid.csv",
+      "test": "data\\clintox_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\clintox_train_ecfp.npz",
+      "valid": "data\\clintox_valid_ecfp.npz",
+      "test": "data\\clintox_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "BalancingTransformer"
+    ],
+    "label_scaled": false,
+    "y_mean": [
+      0.0,
+      0.0
+    ],
+    "y_std": [
+      1.0,
+      1.0
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "test": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "esol": {
+    "tasks": [
+      "measured log solubility in mols per litre"
+    ],
+    "task_type": "regression",
+    "sizes": {
+      "train": 902,
+      "valid": 113,
+      "test": 113
+    },
+    "csv": {
+      "train": "data\\esol_train.csv",
+      "valid": "data\\esol_valid.csv",
+      "test": "data\\esol_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\esol_train_ecfp.npz",
+      "valid": "data\\esol_valid_ecfp.npz",
+      "test": "data\\esol_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "label_scaled": true,
+    "y_mean": [
+      -2.8668758869171143
+    ],
+    "y_std": [
+      2.0667240619659424
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "valid": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "test": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      }
+    }
+  },
+  "lipophilicity": {
+    "tasks": [
+      "exp"
+    ],
+    "task_type": "regression",
+    "sizes": {
+      "train": 3360,
+      "valid": 420,
+      "test": 420
+    },
+    "csv": {
+      "train": "data\\lipophilicity_train.csv",
+      "valid": "data\\lipophilicity_valid.csv",
+      "test": "data\\lipophilicity_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\lipophilicity_train_ecfp.npz",
+      "valid": "data\\lipophilicity_valid_ecfp.npz",
+      "test": "data\\lipophilicity_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "label_scaled": true,
+    "y_mean": [
+      2.162904739379883
+    ],
+    "y_std": [
+      1.2109928131103516
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "valid": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "test": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      }
+    }
+  },
+  "bace": {
+    "tasks": [
+      "Class"
+    ],
+    "task_type": "classification",
+    "sizes": {
+      "train": 1210,
+      "valid": 151,
+      "test": 152
+    },
+    "csv": {
+      "train": "data\\bace_train.csv",
+      "valid": "data\\bace_valid.csv",
+      "test": "data\\bace_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\bace_train_ecfp.npz",
+      "valid": "data\\bace_valid_ecfp.npz",
+      "test": "data\\bace_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "BalancingTransformer"
+    ],
+    "label_scaled": false,
+    "y_mean": [
+      0.0
+    ],
+    "y_std": [
+      1.0
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "valid": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "test": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      }
+    }
+  },
+  "sider": {
+    "tasks": [
+      "Hepatobiliary disorders",
+      "Metabolism and nutrition disorders",
+      "Product issues",
+      "Eye disorders",
+      "Investigations",
+      "Musculoskeletal and connective tissue disorders",
+      "Gastrointestinal disorders",
+      "Social circumstances",
+      "Immune system disorders",
+      "Reproductive system and breast disorders",
+      "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+      "General disorders and administration site conditions",
+      "Endocrine disorders",
+      "Surgical and medical procedures",
+      "Vascular disorders",
+      "Blood and lymphatic system disorders",
+      "Skin and subcutaneous tissue disorders",
+      "Congenital, familial and genetic disorders",
+      "Infections and infestations",
+      "Respiratory, thoracic and mediastinal disorders",
+      "Psychiatric disorders",
+      "Renal and urinary disorders",
+      "Pregnancy, puerperium and perinatal conditions",
+      "Ear and labyrinth disorders",
+      "Cardiac disorders",
+      "Nervous system disorders",
+      "Injury, poisoning and procedural complications"
+    ],
+    "task_type": "classification",
+    "sizes": {
+      "train": 1141,
+      "valid": 143,
+      "test": 143
+    },
+    "csv": {
+      "train": "data\\sider_train.csv",
+      "valid": "data\\sider_valid.csv",
+      "test": "data\\sider_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\sider_train_ecfp.npz",
+      "valid": "data\\sider_valid_ecfp.npz",
+      "test": "data\\sider_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "BalancingTransformer"
+    ],
+    "label_scaled": false,
+    "y_mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "y_std": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "valid": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "test": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "freesolv": {
+    "tasks": [
+      "expt"
+    ],
+    "task_type": "regression",
+    "sizes": {
+      "train": 513,
+      "valid": 64,
+      "test": 65
+    },
+    "csv": {
+      "train": "data\\freesolv_train.csv",
+      "valid": "data\\freesolv_valid.csv",
+      "test": "data\\freesolv_test.csv"
+    },
+    "ecfp": {
+      "train": "data\\freesolv_train_ecfp.npz",
+      "valid": "data\\freesolv_valid_ecfp.npz",
+      "test": "data\\freesolv_test_ecfp.npz"
+    },
+    "split": "deepchem",
+    "n_features": 1024,
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "label_scaled": true,
+    "y_mean": [
+      -3.2594738006591797
+    ],
+    "y_std": [
+      3.277529716491699
+    ],
+    "missing_labels": {
+      "train": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "valid": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      },
+      "test": {
+        "overall_pct": 0.0,
+        "per_task_pct": [
+          0.0
+        ]
+      }
+    }
+  }
+}
