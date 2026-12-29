@@ -1,2 +1,1 @@
-# System libraries for the hosted demo: RDKit draws molecules through Cairo, which needs X render.
 libxrender1
